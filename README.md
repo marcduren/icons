@@ -1,2 +1,2 @@
 # icons
-Collections d'icones Lucide
+Collections d'icones Lucide pour vue
