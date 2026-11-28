@@ -1,0 +1,30 @@
+{
+  "name": "@marcduren/icons",
+  "version": "0.1.0",
+  "description": "Icônes Lucide sous forme de composants Vue 3 (SFC), sans dépendance.",
+  "keywords": [
+    "vue",
+    "vue3",
+    "icons",
+    "lucide",
+    "svg",
+    "tailwind"
+  ],
+  "license": "MIT",
+  "author": "Marc Duren",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marcduren/icons.git"
+  },
+  "homepage": "https://github.com/marcduren/icons#readme",
+  "bugs": {
+    "url": "https://github.com/marcduren/icons/issues"
+  },
+  "files": [
+    "*.vue"
+  ],
+  "sideEffects": false,
+  "peerDependencies": {
+    "vue": "^3.0.0"
+  }
+}

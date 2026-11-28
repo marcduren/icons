@@ -17,9 +17,35 @@ Chaque composant est un simple `<template>` contenant un `<svg>` :
 
 ## Installation dans un projet Vue
 
-Les icônes ne sont pas publiées sur npm : on les copie dans le projet. Exemple de destination : `src/components/icons/`.
+Deux approches : installer le paquet comme dépendance avec npm, ou copier les fichiers dans le projet (par exemple dans `src/components/icons/`).
 
-### Option 1 — avec `degit` (recommandé)
+### Option 1 — avec npm (recommandé)
+
+Directement depuis GitHub :
+
+```bash
+npm install github:marcduren/icons
+# version précise (tag, branche ou commit) :
+npm install github:marcduren/icons#v0.1.0
+```
+
+Ou depuis le registre npm, si le paquet y est publié :
+
+```bash
+npm install @marcduren/icons
+```
+
+Mise à jour : `npm update @marcduren/icons`.
+
+Les icônes s'importent alors depuis le paquet :
+
+```js
+import Pencil from '@marcduren/icons/Pencil.vue'
+```
+
+Aucune configuration n'est nécessaire : `@vitejs/plugin-vue` compile aussi les fichiers `.vue` situés dans `node_modules`.
+
+### Option 2 — copie avec `degit`
 
 ```bash
 npx degit marcduren/icons src/components/icons
@@ -27,7 +53,7 @@ npx degit marcduren/icons src/components/icons
 
 Copie les fichiers sans l'historique git. Relancer la commande avec `--force` pour mettre à jour.
 
-### Option 2 — en sous-module git
+### Option 3 — en sous-module git
 
 ```bash
 git submodule add git@github.com:marcduren/icons.git src/components/icons
@@ -35,13 +61,15 @@ git submodule add git@github.com:marcduren/icons.git src/components/icons
 git submodule update --remote src/components/icons
 ```
 
-### Option 3 — copie manuelle
+### Option 4 — copie manuelle
 
 Télécharger le ou les fichiers `.vue` voulus et les placer dans `src/components/icons/`.
 
 ## Utilisation
 
 ### Import dans un composant
+
+Les exemples ci-dessous utilisent des fichiers copiés dans `src/components/icons/`. Avec l'installation npm, remplacer `@/components/icons/` par `@marcduren/icons/`.
 
 ```vue
 <script setup>
@@ -134,6 +162,18 @@ for (const [path, mod] of Object.entries(icons)) {
 app.mount('#app')
 ```
 
+Avec l'installation npm, importer les icônes depuis le paquet :
+
+```js
+import Pencil from '@marcduren/icons/Pencil.vue'
+import Print from '@marcduren/icons/Print.vue'
+import RefreshIcon from '@marcduren/icons/RefreshIcon.vue'
+
+app.component('Pencil', Pencil)
+app.component('Print', Print)
+app.component('RefreshIcon', RefreshIcon)
+```
+
 Les icônes s'utilisent ensuite directement : `<Pencil class="size-5" />`.
 
 ## Ajouter une icône
@@ -148,6 +188,7 @@ Les icônes s'utilisent ensuite directement : `<Pencil class="size-5" />`.
    ```
 
 3. Garder un seul élément racine (`<svg>`) pour que les classes passées au composant s'appliquent.
+4. Ajouter l'icône au tableau « Icônes disponibles », puis augmenter la version dans `package.json` (par exemple `npm version minor`, qui crée aussi le tag git).
 
 ## Licence
 
